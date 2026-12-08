@@ -5,8 +5,8 @@ Juego de consola en Java inspirado en el clásico *Snake* con temática peruana,
 ## Integrantes y Roles
 | Integrante | Cuenta GitHub | Rol Principal |
 | :--- | :--- | :--- |
-| Rafael Jesus Urquizo Becerra | `@rafaeljesusub` | Control del juego, Reflexión, YAML y documentación |
-| Joao Matais Rivera Ojeda | `@Joao0701` | Modelo del juego y módulo funcional Scala |
+| Urquizo Becerra Rafael Jesus | `@rafaeljesusub` | Control del juego, Reflexión, YAML y documentación |
+| Rivera Ojeda Joao Matías | `@Joao0701` | Modelo del juego y módulo funcional Scala |
 | Meza Sotelo Eduardo Ernesto  | `@iwannafeel251225-ed` | Comidas, persistencia JDBC/CSV y pruebas unitarias |
 
 ## Enlaces
