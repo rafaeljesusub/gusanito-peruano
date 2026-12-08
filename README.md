@@ -5,9 +5,9 @@ Juego de consola en Java inspirado en el clásico *Snake* con temática peruana,
 ## Integrantes y Roles
 | Integrante | Cuenta GitHub | Rol Principal |
 | :--- | :--- | :--- |
-| Joao Rivera | `@tu-usuario` | Control del juego, Reflexión, YAML y documentación |
-| Rafael | `@usuario-rafael` | Modelo del juego y módulo funcional Scala |
-| Integrante 3 | `@usuario-3` | Comidas, persistencia JDBC/CSV y pruebas unitarias |
+| Rafael Jesus Urquizo Becerra | `@rafaeljesusub` | Control del juego, Reflexión, YAML y documentación |
+| Joao Matais Rivera Ojeda | `@Joao0701` | Modelo del juego y módulo funcional Scala |
+| Meza Sotelo Eduardo Ernesto  | `@iwannafeel251225-ed` | Comidas, persistencia JDBC/CSV y pruebas unitarias |
 
 ## Enlaces
 - **Repositorio GitHub:** `https://github.com/tu-usuario/gusanito-peruano`
