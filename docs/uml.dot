@@ -1,0 +1,51 @@
+digraph GusanitoPeruano {
+  rankdir=TB;
+  node [shape=record, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9];
+
+  Dibujable [label="{«interface»\nDibujable|+ simbolo(): char}"];
+  Persistible [label="{«interface»\nPersistible\<T\>|+ guardar(List\<T\>): void\l+ cargar(): List\<T\>: void\l}"];
+
+  Comida [label="{«abstract sealed»\nComida|- posicion: Posicion\l|+ aplicarEfecto(Serpiente): int\l+ getMensaje(): String\l}"];
+  Aji [label="{«final»\nAji|+ aplicarEfecto(Serpiente): int\l+ simbolo(): char\l}"];
+  CuyDorado [label="{«final»\nCuyDorado|+ aplicarEfecto(Serpiente): int\l+ simbolo(): char\l}"];
+  ChifleQuemado [label="{«final»\nChifleQuemado|+ aplicarEfecto(Serpiente): int\l+ simbolo(): char\l}"];
+
+  Posicion [label="{«record»\nPosicion|+ fila: int\l+ columna: int\l|+ mover(Direccion): Posicion\l}"];
+  Puntaje [label="{«record»\nPuntaje|+ nombre: String\l+ puntos: int\l|+ compareTo(Puntaje): int\l}"];
+  Direccion [label="{«enum»\nDireccion|ARRIBA, ABAJO, IZQUIERDA, DERECHA|+ opuesta(): Direccion\l+ desdeTecla(char): Direccion\l}"];
+  Dificultad [label="{«enum»\nDificultad|FACIL, NORMAL, DIFICIL|+ aplicarConfiguracion(ConfiguracionYAML): void\l}"];
+
+  Serpiente [label="{Serpiente|- cuerpo: Deque\<Posicion\>\l- direccion: Direccion\l|+ mover(): void\l+ crecer(int): void\l+ encoger(int): void\l+ chocaConsigo(): boolean\l}"];
+  Tablero [label="{Tablero|- filas: int\l- columnas: int\l- obstaculos: Set\<Posicion\>\l|+ colocarObstaculos(...): void\l+ dibujar(Serpiente, Comida): String\l}"];
+
+  ConfiguracionYAML [label="{ConfiguracionYAML|- propiedades: Map\l- clasesComida: List\<String\>\l|+ getString(String, String): String\l+ getInt(String, int): int\l}"];
+  FabricaComidaReflexion [label="{FabricaComidaReflexion|- clasesRegistradas: List\<Class\>\l|+ registrarClase(String, int): void\l+ crearAleatoria(Posicion, Random): Comida\l}"];
+  Ranking [label="{Ranking\<T extends Comparable\<T\>\>|- registros: List\<T\>\l|+ agregar(T): void\l+ top(int): List\<T\>\l}"];
+  RankingArchivo [label="{RankingArchivo|- ruta: Path\l|+ guardar(List\<Puntaje\>): void\l+ cargar(): List\<Puntaje\>\l}"];
+  RankingJDBC [label="{RankingJDBC|- url: String\l- respaldoCsv: RankingArchivo\l|+ guardar(List\<Puntaje\>): void\l+ cargar(): List\<Puntaje\>\l}"];
+
+  Juego [label="{Juego|- entrada: Entrada\l- dificultad: Dificultad\l- fabricaComida: FabricaComidaReflexion\l|+ jugar(): int\l}"];
+  Main [label="{Main|+ main(String[]): void\l}"];
+  EstadisticasScala [label="{«Scala object»\nEstadisticasScala|+ calcularResumen(List\<Puntaje\>): List\l+ porcentajeVictoriasAltas(List\<Puntaje\>, int): double\l}"];
+
+  Comida -> Dibujable [style=dashed, arrowhead=empty];
+  Aji -> Comida [arrowhead=empty];
+  CuyDorado -> Comida [arrowhead=empty];
+  ChifleQuemado -> Comida [arrowhead=empty];
+  RankingArchivo -> Persistible [style=dashed, arrowhead=empty];
+  RankingJDBC -> Persistible [style=dashed, arrowhead=empty];
+  RankingJDBC -> RankingArchivo [style=dashed];
+  Juego -> Tablero;
+  Juego -> Serpiente;
+  Juego -> Comida;
+  Juego -> FabricaComidaReflexion;
+  FabricaComidaReflexion -> Comida [style=dashed];
+  Main -> ConfiguracionYAML;
+  Main -> FabricaComidaReflexion;
+  Main -> Persistible;
+  Main -> Ranking;
+  Main -> Juego;
+  Dificultad -> ConfiguracionYAML [style=dashed];
+  EstadisticasScala -> Puntaje [style=dashed];
+}

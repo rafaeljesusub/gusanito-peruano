@@ -1,0 +1,36 @@
+# Configuracion externa del juego El Gusanito Peruano
+juego:
+  titulo: "EL GUSANITO PERUANO"
+  top_ranking: 5
+
+dificultades:
+  FACIL:
+    nombre: "Facil"
+    filas: 10
+    columnas: 10
+    obstaculos: 0
+  NORMAL:
+    nombre: "Normal"
+    filas: 12
+    columnas: 12
+    obstaculos: 4
+  DIFICIL:
+    nombre: "Dificil"
+    filas: 15
+    columnas: 15
+    obstaculos: 8
+
+comidas:
+  - clase: "Proyecto_Poo_juego.Aji"
+    peso: 65
+  - clase: "Proyecto_Poo_juego.CuyDorado"
+    peso: 20
+  - clase: "Proyecto_Poo_juego.ChifleQuemado"
+    peso: 15
+
+persistencia:
+  modo: "jdbc"
+  archivo_csv: "ranking.csv"
+  jdbc_url: "jdbc:h2:./ranking_db;AUTO_SERVER=TRUE"
+  jdbc_usuario: "sa"
+  jdbc_password: ""
