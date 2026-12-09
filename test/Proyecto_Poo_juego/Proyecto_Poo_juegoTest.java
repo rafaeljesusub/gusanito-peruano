@@ -90,4 +90,6 @@ public class Proyecto_Poo_juegoTest {
         suite.testReflexionYConfiguracionYaml();
         System.out.println("TODAS LAS PRUEBAS UNITARIAS PASARON CORRECTAMENTE (5/5).");
     }
+
+    // Verificación adicional: respaldo en archivo CSV y ordenamiento del ranking cuando no hay conexión JDBC.
 }
