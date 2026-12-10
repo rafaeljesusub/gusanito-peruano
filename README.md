@@ -11,7 +11,7 @@ Juego de consola en Java inspirado en el clásico *Snake* con temática peruana,
 
 ## Enlaces
 - **Repositorio GitHub:** `https://github.com/rafaeljesusub/gusanito-peruano`
-- **Video Demostración:** `https://youtu.be/tu-enlace`
+- **Video Demostración:** `https://youtu.be/ODu1-ISv7mE`
 - **Diagrama UML:** `docs/uml.png`
 
 ## Controles y Dinámica del Juego
